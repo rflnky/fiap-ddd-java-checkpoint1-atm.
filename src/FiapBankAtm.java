@@ -30,5 +30,25 @@ public class FiapBankAtm {
                 System.out.println("Senha fraca! Tente novamente.");
             }
         }
+        // Autenticação  do Login
+        System.out.println("\n--- Autenticacao ---");
+        int tentativasRestantes = 3;
+        boolean autenticado = false;
+
+        while (tentativasRestantes > 0) {
+            System.out.print("Digite sua senha para acessar o terminal: ");
+            String senhaDigitada = scanner.nextLine();
+
+            if (senhaDigitada.equals(senhaCadastrada)) {
+                autenticado = true;
+                System.out.println("Acesso autorizado!");
+                break;
+            } else {
+                tentativasRestantes--;
+                if (tentativasRestantes > 0) {
+                    System.out.println("Senha incorreta! Tentativas restantes: " + tentativasRestantes);
+                }
+            }
+        }
     }
 }
