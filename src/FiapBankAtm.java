@@ -50,5 +50,89 @@ public class FiapBankAtm {
                 }
             }
         }
+        if (!autenticado) {
+            System.out.println("ACESSO BLOQUEADO");
+            scanner.close();
+            return;
+        }
+
+        //MENU Principal para Operações básicas
+        double saldo = 0.00;
+        int opcao = 0;
+
+        while (opcao != 4) {
+            System.out.println("\n========== FIAP BANK ATM ==========");
+            System.out.println("[ 1 ] Consultar Saldo");
+            System.out.println("[ 2 ] Fazer Deposito");
+            System.out.println("[ 3 ] Fazer Saque");
+            System.out.println("[ 4 ] Sair");
+            System.out.println("====================================");
+            System.out.print("Escolha uma opcao: ");
+
+            if (scanner.hasNextInt()) {
+                opcao = scanner.nextInt();
+            } else {
+                System.out.println("Opcao invalida! Digite um numero de 1 a 4.");
+                scanner.next(); // limpa entrada invalida
+                continue;
+            }
+
+            switch (opcao) {
+                case 1:
+                    // Consultar Saldo
+                    System.out.printf("Seu saldo atual e: R$ %.2f%n", saldo);
+                    break;
+
+                case 2:
+                    // Fazer Deposito
+                    System.out.print("Digite o valor do deposito: R$ ");
+                    if (scanner.hasNextDouble()) {
+                        double valorDeposito = scanner.nextDouble();
+                        if (valorDeposito > 0) {
+                            saldo += valorDeposito;
+                            System.out.printf("Deposito de R$ %.2f realizado com sucesso!%n", valorDeposito);
+                            System.out.printf("Saldo atualizado: R$ %.2f%n", saldo);
+                        } else {
+                            System.out.println("Valor invalido! O deposito deve ser maior que zero.");
+                        }
+                    } else {
+                        System.out.println("Valor invalido! Digite um numero valido.");
+                        scanner.next(); // limpa entrada invalida
+                    }
+                    break;
+
+                case 3:
+                    // Fazer Saque
+                    System.out.print("Digite o valor do saque: R$ ");
+                    if (scanner.hasNextDouble()) {
+                        double valorSaque = scanner.nextDouble();
+                        if (valorSaque <= 0) {
+                            System.out.println("Valor invalido! O saque deve ser maior que zero.");
+                        } else if (valorSaque > saldo) {
+                            System.out.println("Saldo insuficiente!");
+                            System.out.printf("Seu saldo atual e: R$ %.2f%n", saldo);
+                        } else {
+                            saldo -= valorSaque;
+                            System.out.printf("Saque de R$ %.2f realizado com sucesso!%n", valorSaque);
+                            System.out.printf("Saldo atualizado: R$ %.2f%n", saldo);
+                        }
+                    } else {
+                        System.out.println("Valor invalido! Digite um numero valido.");
+                        scanner.next(); // limpa entrada invalida
+                    }
+                    break;
+
+                case 4:
+                    // Sair
+                    System.out.println("O FIAP Bank agradece sua preferencia!");
+                    break;
+
+                default:
+                    System.out.println("Opcao invalida! Digite um numero de 1 a 4.");
+                    break;
+            }
+        }
+
+        scanner.close();
     }
 }
